@@ -1,16 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Juan Esteban Castro Ruiz · Desarrollo de software y testing PRO</title>
-  <meta name="description" content="Portafolio de Juan Esteban Castro Ruiz, tecnólogo en Análisis y Desarrollo de Software y estudiante de ingeniería de sistemas en Cartagena. Proyectos con Node.js, HTML, CSS y pruebas automatizadas con Java.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-  <!-- Librería de iconos -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-  <style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Esteban Castro Ruiz · Desarrollo de software y testing PRO</title>
+<meta name="description" content="Portafolio de Juan Esteban Castro Ruiz, tecnólogo en Análisis y Desarrollo de Software y estudiante de ingeniería de sistemas en Cartagena. Proyectos con Node.js, HTML, CSS y pruebas automatizadas con Java.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
     /* --- VARIABLES Y PALETA DE COLORES VIVOS (TEMA PRO) --- */
     :root{
       --bg:#ffffff;
@@ -88,7 +87,7 @@
     .hero-content {display: flex; flex-direction: column; justify-content: center;}
     .hero h1{
       font:700 clamp(2.6rem,6vw,4.2rem)/1.02 var(--display);letter-spacing:-.03em;
-      margin:0 0 1.5rem;background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin:0 0 1.5rem;background: var(--gradient); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
     }
     .hero p.lead{font-size:1.25rem;color:var(--muted);max-width:48ch;margin:0 0 2.5rem}
     .cta{display:flex;gap:1.2rem;flex-wrap:wrap}
@@ -295,13 +294,76 @@
       .about { padding: 2rem; }
     }
 
-    .fade-in {
-      opacity: 0; transform: translateY(20px);
-      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-    }
-    .fade-in.visible {
-      opacity: 1; transform: translateY(0);
-    }
+.fade-in {
+  opacity: 1;
+  transform: none;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* --- BOTÓN PREMIUM: HOJA DE VIDA --- */
+.cv-button-item {
+  list-style: none;
+  margin-top: 0.5rem;
+}
+
+.btn.cv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.3rem;
+  font-family: var(--body);
+  font-size: 1rem;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.btn.cv-btn i:first-child {
+  font-size: 1.2rem;
+}
+
+.btn.cv-btn .cv-arrow {
+  font-size: 0.8rem;
+  opacity: 0.8;
+  transition: transform 0.3s ease;
+}
+
+.btn.cv-btn:hover .cv-arrow {
+  transform: translate(3px, -3px);
+}
+
+.btn.cv-btn:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 4px;
+}
+
+@media (max-width: 900px) {
+  .cv-button-item {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+  }
+
+  .btn.cv-btn {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 480px) {
+  .btn.cv-btn {
+    width: 100%;
+    max-width: 320px;
+    padding: 0.9rem 1rem;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -370,7 +432,7 @@
             <p>Sitio personal de alto rendimiento, responsive y accesible. Hecho sin frameworks para demostrar dominio técnico avanzado de HTML, CSS y JavaScript moderno[cite: 1].</p>
             <ul class="stack"><li>HTML5</li><li>CSS3 Moderno</li><li>JavaScript</li><li>Formspree</li></ul>
           </div>
-          <div class="links"><a href="https://github.com/Juancastro-15/Juanecastro15.github.io" target="_blank" rel="noopener noreferrer">Ver Código</a></div>
+          <div class="links"><a href="https://github.com/Juancastro-15/Juancastro" target="_blank" rel="noopener noreferrer">Ver Código</a></div>
         </article>
 
         <article class="project fade-in">
@@ -491,11 +553,17 @@
             <ul class="social-links">
               <li><a href="https://github.com/Juancastro-15" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></li>
               <li><a href="https://www.linkedin.com/in/juanecastro15" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
-              <li>
-                <button class="link-btn" style="font-size: 1.1rem; font-weight:700;" onclick="openModal('curriculum.pdf.pdf', 'Hoja de Vida - Juan Esteban Castro Ruiz')">
-                  <i class="fas fa-file-alt"></i> Ver Hoja de Vida
-                </button>
-              </li>
+              <li class="cv-button-item">
+  <button
+    class="btn primary cv-btn"
+    type="button"
+    onclick="openModal('curriculum.pdf.pdf', 'Hoja de Vida - Juan Esteban Castro Ruiz')"
+  >
+    <i class="fas fa-file-pdf"></i>
+    <span>Ver Hoja de Vida</span>
+    <i class="fas fa-arrow-up-right-from-square cv-arrow"></i>
+  </button>
+</li>
             </ul>
           </div>
         </div>
