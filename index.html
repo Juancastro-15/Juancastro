@@ -92,7 +92,6 @@
     .hero p.lead{font-size:1.25rem;color:var(--muted);max-width:48ch;margin:0 0 2.5rem}
     .cta{display:flex;gap:1.2rem;flex-wrap:wrap}
 
-    /* Contenedor de la Foto de Perfil */
     .profile-card {
       display: flex; flex-direction: column; align-items: center; gap: 1.5rem;
     }
@@ -144,6 +143,7 @@
       border-radius:99px;transition:width 1.5s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .bar.signal i{background:var(--signal)}
+    .bar.done i{background:var(--done)}
 
     /* --- SECCIONES GENERALES --- */
     section{padding:5rem 0;border-top:1px solid var(--line)}
@@ -294,16 +294,8 @@
       .about { padding: 2rem; }
     }
 
-.fade-in {
-  opacity: 1;
-  transform: none;
-}
-
-.fade-in.visible {
-  opacity: 1;
-  transform: none;
-}
-
+.fade-in { opacity: 1; transform: none; }
+.fade-in.visible { opacity: 1; transform: none; }
 
 /* --- BOTÓN PREMIUM: HOJA DE VIDA --- */
 .cv-button-item {
@@ -325,45 +317,10 @@
   border: 2px solid transparent;
 }
 
-.btn.cv-btn i:first-child {
-  font-size: 1.2rem;
-}
-
-.btn.cv-btn .cv-arrow {
-  font-size: 0.8rem;
-  opacity: 0.8;
-  transition: transform 0.3s ease;
-}
-
-.btn.cv-btn:hover .cv-arrow {
-  transform: translate(3px, -3px);
-}
-
-.btn.cv-btn:focus-visible {
-  outline: 3px solid var(--signal);
-  outline-offset: 4px;
-}
-
-@media (max-width: 900px) {
-  .cv-button-item {
-    display: flex;
-    justify-content: center;
-    width: 100%;
-  }
-
-  .btn.cv-btn {
-    white-space: normal;
-  }
-}
-
-@media (max-width: 480px) {
-  .btn.cv-btn {
-    width: 100%;
-    max-width: 320px;
-    padding: 0.9rem 1rem;
-  }
-}
-
+.btn.cv-btn i:first-child { font-size: 1.2rem; }
+.btn.cv-btn .cv-arrow { font-size: 0.8rem; opacity: 0.8; transition: transform 0.3s ease; }
+.btn.cv-btn:hover .cv-arrow { transform: translate(3px, -3px); }
+.btn.cv-btn:focus-visible { outline: 3px solid var(--signal); outline-offset: 4px; }
   </style>
 </head>
 <body>
@@ -399,28 +356,28 @@
       </div>
     </div>
 
-    <!-- PANEL DE ESTADO -->
+    <!-- PANEL DE ESTADO ACTUALIZADO -->
     <aside class="log fade-in" aria-labelledby="log-title">
       <h2 id="log-title">Estatus de Construcción Actual</h2>
       <ol>
         <li>
           <div class="row"><span>Este portafolio PRO</span><span class="state">Publicado</span></div>
-          <div class="bar"><i data-w="100"></i></div>
+          <div class="bar done"><i data-w="100"></i></div>
         </li>
         <li>
-          <div class="row"><span>Sistema de gestión hotelera</span><span class="state">En desarrollo</span></div>
-          <div class="bar signal"><i data-w="20"></i></div>
+          <div class="row"><span>Sistema de gestión hotelera (Torre Marina Bay)</span><span class="state" style="color:var(--done)">En Producción / Activo</span></div>
+          <div class="bar done"><i data-w="85"></i></div>
         </li>
         <li>
           <div class="row"><span>Pruebas automatizadas Screenplay</span><span class="state">Planificando</span></div>
-          <div class="bar signal"><i data-w="5"></i></div>
+          <div class="bar signal"><i data-w="15"></i></div>
         </li>
       </ol>
     </aside>
 
     <section id="proyectos" aria-labelledby="t-proyectos" class="fade-in">
       <h2 class="title" id="t-proyectos">Proyectos Destacados</h2>
-      <p class="intro">Una muestra de soluciones técnicas que abarcan desde el frontend interactivo hasta el backend robusto y pruebas de calidad.</p>
+      <p class="intro">Una muestra de soluciones técnicas que abarcan desde el frontend interactivo hasta el backend robusto y despliegues en la nube.</p>
 
       <div class="projects">
         <article class="project fade-in">
@@ -429,7 +386,7 @@
             <span class="tag ok">Publicado</span>
           </div>
           <div>
-            <p>Sitio personal de alto rendimiento, responsive y accesible. Hecho sin frameworks para demostrar dominio técnico avanzado de HTML, CSS y JavaScript moderno[cite: 1].</p>
+            <p>Sitio personal de alto rendimiento, responsive y accesible. Hecho sin frameworks para demostrar dominio técnico avanzado de HTML, CSS y JavaScript moderno.</p>
             <ul class="stack"><li>HTML5</li><li>CSS3 Moderno</li><li>JavaScript</li><li>Formspree</li></ul>
           </div>
           <div class="links"><a href="https://github.com/Juancastro-15/Juancastro" target="_blank" rel="noopener noreferrer">Ver Código</a></div>
@@ -437,14 +394,17 @@
 
         <article class="project fade-in">
           <div>
-            <h3>Sistema hotelero PRO</h3>
-            <span class="tag">En desarrollo</span>
+            <h3>Sistema Hotelero Torre Marina Bay</h3>
+            <span class="tag ok">En Producción</span>
           </div>
           <div>
-            <p>Aplicación web empresarial compleja para gestión turística: módulos de reservas, check-in/out, generación de boletas PDF con QR, registro de manillas y panel de administración avanzado.</p>
-            <ul class="stack"><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>JWT</li><li>PDFKit</li></ul>
+            <p>Aplicación web empresarial para gestión de propiedad horizontal y hotelera: autenticación por roles (Admin, Recepcionista, Propietario), módulo completo de usuarios con gestión de credenciales y base de datos relacional en la nube.</p>
+            <ul class="stack"><li>Node.js</li><li>Express</li><li>PostgreSQL (Neon)</li><li>JWT</li><li>Vercel & Render</li></ul>
           </div>
-          <div class="links"><a class="off" href="#" aria-disabled="true">Demo (pronto)</a><a class="off" href="#" aria-disabled="true">Código (pronto)</a></div>
+          <div class="links">
+            <a href="https://control-hotel.vercel.app" target="_blank" rel="noopener noreferrer"><i class="fas fa-external-link-alt"></i> Ver Demo en vivo</a>
+            <a class="off" href="#" aria-disabled="true">Código Privado</a>
+          </div>
         </article>
 
         <article class="project fade-in">
@@ -463,7 +423,7 @@
 
     <section id="trayectoria" aria-labelledby="t-tray" class="fade-in">
       <h2 class="title" id="t-tray">Trayectoria y Certificaciones</h2>
-      <p class="intro">Experiencia profesional en testing, formación académica avanzada y soportes oficiales verificables en la ventana emergente[cite: 1].</p>
+      <p class="intro">Experiencia profesional en testing, formación académica avanzada y soportes oficiales verificables en la ventana emergente.</p>
       <div class="projects">
         <article class="project fade-in">
           <div>
@@ -525,7 +485,7 @@
         </div>
         <div class="skill-card fade-in">
           <h3><i class="fas fa-tools"></i> Herramientas</h3>
-          <ul><li>Git & GitHub Profesionales</li><li>Postman</li><li>Visual Studio Code</li><li>DBeaver</li></ul>
+          <ul><li>Git & GitHub Profesionales</li><li>Postman</li><li>Visual Studio Code & Vercel</li><li>DBeaver & Render</li></ul>
         </div>
       </div>
     </section>
@@ -533,7 +493,7 @@
     <section id="sobre-mi" aria-labelledby="t-sobre" class="fade-in">
       <h2 class="title" id="t-sobre">Sobre mí</h2>
       <div class="about fade-in">
-        <p>Soy de **Cartagena, Colombia**. Soy tecnólogo en Análisis y Desarrollo de Software y estudiante de noveno semestre de ingeniería de sistemas. Cuento con más de un año de experiencia práctica como aprendiz en **Sofka Technologies**, especializado en el área de **testing** con Java y Screenplay.</p>
+        <p>Soy de Cartagena, Colombia. Soy tecnólogo en Análisis y Desarrollo de Software y estudiante de noveno semestre de ingeniería de sistemas. Cuento con más de un año de experiencia práctica como aprendiz en Sofka Technologies, especializado en el área de testing con Java y Screenplay.</p>
         <p>Mi enfoque actual es construir aplicaciones completas y robustas con Node.js, HTML y CSS para dominar el ciclo de vida del producto de principio a fin. Busco una oportunidad profesional en desarrollo web donde pueda aportar mi capacidad técnica, seguir aprendiendo y utilizar mi experiencia en QA para entregar software más confiable.</p>
       </div>
     </section>
@@ -554,16 +514,12 @@
               <li><a href="https://github.com/Juancastro-15" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i> GitHub</a></li>
               <li><a href="https://www.linkedin.com/in/juanecastro15" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
               <li class="cv-button-item">
-  <button
-    class="btn primary cv-btn"
-    type="button"
-    onclick="openModal('curriculum.pdf.pdf', 'Hoja de Vida - Juan Esteban Castro Ruiz')"
-  >
-    <i class="fas fa-file-pdf"></i>
-    <span>Ver Hoja de Vida</span>
-    <i class="fas fa-arrow-up-right-from-square cv-arrow"></i>
-  </button>
-</li>
+                <button class="btn primary cv-btn" type="button" onclick="openModal('curriculum.pdf.pdf', 'Hoja de Vida - Juan Esteban Castro Ruiz')">
+                  <i class="fas fa-file-pdf"></i>
+                  <span>Ver Hoja de Vida</span>
+                  <i class="fas fa-arrow-up-right-from-square cv-arrow"></i>
+                </button>
+              </li>
             </ul>
           </div>
         </div>
@@ -591,7 +547,7 @@
   <footer>
     <div class="wrap fade-in">
       <p>Avanzando paso a paso hacia la excelencia en el desarrollo.</p>
-      <p>© <span id="year"></span> <strong>Juan Esteban Castro Ruiz</strong>. Hecho con HTML PRO, CSS Moderno y JavaScript[cite: 1].</p>
+      <p>© <span id="year"></span> <strong>Juan Esteban Castro Ruiz</strong>. Hecho con HTML PRO, CSS Moderno y JavaScript.</p>
     </div>
   </footer>
 </div>
@@ -627,7 +583,7 @@
     if (saved) root.setAttribute('data-theme', saved);
     btn.addEventListener('click', function () {
       var dark = root.getAttribute('data-theme') === 'dark' ||
-              (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+                (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
       var next = dark ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
